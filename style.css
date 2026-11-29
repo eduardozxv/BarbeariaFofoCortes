@@ -1,0 +1,880 @@
+/* ========================================
+   1. VARIÁVEIS
+======================================== */
+
+:root {
+    /* Preto e superfícies */
+    --preto: #000000;
+    --superficie: #151517;
+    --superficie-2: #1d1d1f;
+
+    /* Dourado */
+    --ouro-claro: #f6dc8b;
+    --ouro: #d4af37;
+    --ouro-escuro: #a97f1c;
+    --ouro-linha: rgba(212, 175, 55, 0.22);
+    --ouro-brilho: rgba(212, 175, 55, 0.32);
+
+    /* Textos */
+    --texto: #f5f5f7;
+    --texto-suave: #a1a1a6;
+
+    /* Gradientes reutilizáveis */
+    --gradiente-ouro: linear-gradient(135deg, var(--ouro-claro) 0%, var(--ouro) 50%, var(--ouro-escuro) 100%);
+
+    /* Raios */
+    --raio-xl: 40px;
+    --raio-lg: 28px;
+    --raio-md: 20px;
+
+    /* Tipografia */
+    --fonte: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+             "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+
+/* ========================================
+   2. RESET E BASE
+======================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    background: var(--preto);
+    color: var(--texto);
+    font-family: var(--fonte);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    background: var(--superficie-2);
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+::selection {
+    background: var(--ouro);
+    color: var(--preto);
+}
+
+:focus-visible {
+    outline: 2px solid var(--ouro-claro);
+    outline-offset: 3px;
+}
+
+/* Link sem texto (existe um vazio no HTML) */
+p > a:empty {
+    display: none;
+}
+
+
+/* ========================================
+   3. CABEÇALHO E MENU
+======================================== */
+
+header {
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    width: min(1200px, calc(100% - 24px));
+    margin: 12px auto 0;
+    padding: 10px 14px 10px 28px;
+
+    background: rgba(24, 24, 26, 0.72);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--ouro-linha);
+    border-radius: 999px;
+}
+
+header h1 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+
+    background: var(--gradiente-ouro);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+nav a {
+    display: block;
+    padding: 8px 14px;
+    border-radius: 999px;
+
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--texto-suave);
+    white-space: nowrap;
+
+    transition: color 0.25s ease, background 0.25s ease;
+}
+
+nav a:hover {
+    color: var(--preto);
+    background: var(--ouro);
+}
+
+/* Botão do menu mobile (criado pelo JS) */
+.botao-menu {
+    display: none;
+    width: 44px;
+    height: 44px;
+
+    background: var(--superficie-2);
+    color: var(--ouro);
+    border: 1px solid var(--ouro-linha);
+    border-radius: 50%;
+
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.botao-menu:hover {
+    background: var(--ouro);
+    color: var(--preto);
+}
+
+
+/* ========================================
+   4. SEÇÕES (BASE)
+======================================== */
+
+main > section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: clamp(64px, 10vw, 112px) clamp(20px, 5vw, 48px);
+    text-align: center;
+    scroll-margin-top: 90px;
+}
+
+main > section h2 {
+    font-size: clamp(2rem, 4.8vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin-bottom: 20px;
+}
+
+main > section p {
+    max-width: 62ch;
+    margin-inline: auto;
+    font-size: 1.0625rem;
+    color: var(--texto-suave);
+}
+
+main > section p + p {
+    margin-top: 14px;
+}
+
+/* Animação de entrada (classes adicionadas pelo JS) */
+.animacao-scroll {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s var(--curva), transform 0.9s var(--curva);
+}
+
+.animacao-scroll.visivel {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* ========================================
+   5. BOTÕES (links dentro das seções)
+======================================== */
+
+main > section > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 32px;
+    padding: 15px 32px;
+
+    background: var(--gradiente-ouro);
+    color: var(--preto);
+    border-radius: 999px;
+
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+
+    transition: transform 0.3s var(--curva), box-shadow 0.3s ease;
+}
+
+main > section > a:hover {
+    transform: scale(1.04);
+    box-shadow: 0 10px 36px var(--ouro-brilho);
+}
+
+main > section > a:active {
+    transform: scale(0.98);
+}
+
+/* Botão secundário (contorno) */
+#localizacao > a {
+    background: transparent;
+    color: var(--ouro-claro);
+    border: 1.5px solid var(--ouro);
+}
+
+#localizacao > a:hover {
+    background: var(--ouro);
+    color: var(--preto);
+}
+
+
+/* ========================================
+   6. INÍCIO (HERO)
+======================================== */
+
+#inicio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: min(82vh, 760px);
+    margin-top: 24px;
+
+    background:
+        radial-gradient(65% 55% at 50% 0%, rgba(212, 175, 55, 0.24), transparent 70%),
+        var(--preto);
+    border: 1px solid var(--ouro-linha);
+    border-radius: var(--raio-xl);
+}
+
+#inicio h2 {
+    max-width: 14ch;
+    margin-bottom: 28px;
+
+    font-size: clamp(2.75rem, 8vw, 5.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+
+    background: var(--gradiente-ouro);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+#inicio p {
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    color: var(--texto);
+}
+
+#inicio p + p {
+    color: var(--texto-suave);
+}
+
+
+/* ========================================
+   7. SOBRE E CONTATO (cartões grandes)
+======================================== */
+
+#sobre,
+#contato {
+    background: linear-gradient(180deg, var(--superficie) 0%, var(--preto) 100%);
+    border: 1px solid var(--ouro-linha);
+    border-radius: var(--raio-xl);
+    margin-block: 24px;
+}
+
+#contato p:nth-of-type(2) {
+    margin-top: 24px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ouro-claro);
+}
+
+
+/* ========================================
+   8. SERVIÇOS
+======================================== */
+
+#servicos > ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+}
+
+#servicos > ul li {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 150px;
+    padding: 28px;
+
+    background: var(--superficie-2);
+    border: 1px solid transparent;
+    border-radius: var(--raio-lg);
+    text-align: left;
+
+    transition: border-color 0.3s ease;
+}
+
+#servicos > ul li:hover {
+    border-color: var(--ouro);
+}
+
+#servicos li h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+}
+
+#servicos li p {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ouro);
+}
+
+
+/* ========================================
+   9. GALERIA
+======================================== */
+
+.galeria-fotos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+}
+
+.galeria-fotos img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--raio-lg);
+    cursor: zoom-in;
+    transition: transform 0.5s var(--curva), box-shadow 0.4s ease;
+}
+
+.galeria-fotos img:hover {
+    transform: scale(1.025);
+    box-shadow: 0 16px 48px var(--ouro-brilho);
+}
+
+
+/* ========================================
+   10. EQUIPE
+======================================== */
+
+.membros-equipe {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 48px;
+}
+
+.membros-equipe article {
+    flex: 1 1 260px;
+    max-width: 320px;
+    padding: 16px 16px 28px;
+
+    background: var(--superficie-2);
+    border: 1px solid var(--ouro-linha);
+    border-radius: var(--raio-xl);
+}
+
+.membros-equipe img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border-radius: var(--raio-lg);
+}
+
+.membros-equipe h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+}
+
+.membros-equipe article p {
+    margin-top: 4px;
+    font-size: 0.95rem;
+    color: var(--ouro);
+}
+
+
+/* ========================================
+   11. HORÁRIOS
+======================================== */
+
+#horarios > ul {
+    max-width: 520px;
+    margin: 40px auto 28px;
+    padding: 8px 28px;
+
+    background: var(--superficie-2);
+    border: 1px solid var(--ouro-linha);
+    border-radius: var(--raio-lg);
+}
+
+#horarios > ul li {
+    padding: 18px 0;
+    font-size: 1.05rem;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#horarios > ul li:last-child {
+    border-bottom: 0;
+    color: var(--texto-suave);
+}
+
+
+/* ========================================
+   12. PERGUNTAS FREQUENTES
+======================================== */
+
+#faq details {
+    max-width: 760px;
+    margin: 12px auto 0;
+
+    background: var(--superficie-2);
+    border: 1px solid transparent;
+    border-radius: var(--raio-md);
+    text-align: left;
+
+    transition: border-color 0.3s ease;
+}
+
+#faq details:first-of-type {
+    margin-top: 40px;
+}
+
+#faq details[open] {
+    border-color: var(--ouro-linha);
+}
+
+#faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 26px;
+
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+#faq summary::-webkit-details-marker {
+    display: none;
+}
+
+#faq summary::after {
+    content: "+";
+    flex-shrink: 0;
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--ouro);
+    transition: transform 0.35s var(--curva);
+}
+
+#faq details[open] summary::after {
+    transform: rotate(45deg);
+}
+
+#faq details p {
+    max-width: none;
+    margin: 0;
+    padding: 0 26px 24px;
+    animation: abrir-resposta 0.4s var(--curva);
+}
+
+@keyframes abrir-resposta {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* ========================================
+   13. LOCALIZAÇÃO
+======================================== */
+
+.mapa {
+    margin-top: 36px;
+    overflow: hidden;
+    border: 1px solid var(--ouro-linha);
+    border-radius: var(--raio-xl);
+}
+
+.mapa iframe {
+    display: block;
+    width: 100%;
+    /* Mapa em tom escuro para combinar com o site (remova para o mapa colorido) */
+    filter: invert(92%) hue-rotate(180deg) grayscale(0.35) contrast(0.95);
+}
+
+
+/* ========================================
+   14. RODAPÉ
+======================================== */
+
+footer {
+    margin-top: 80px;
+    padding: 56px 24px 48px;
+
+    background: var(--superficie);
+    border-top: 1px solid var(--ouro-linha);
+    border-radius: var(--raio-xl) var(--raio-xl) 0 0;
+    text-align: center;
+}
+
+footer h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+
+    background: var(--gradiente-ouro);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+footer p {
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+}
+
+footer h2 + p {
+    margin-top: 6px;
+}
+
+footer h3 {
+    margin-top: 32px;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--texto);
+}
+
+footer a {
+    display: inline-block;
+    padding: 10px 24px;
+
+    color: var(--ouro-claro);
+    border: 1.5px solid var(--ouro);
+    border-radius: 999px;
+
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+footer a:hover {
+    background: var(--ouro);
+    color: var(--preto);
+}
+
+footer a + p {
+    margin-top: 36px;
+    font-size: 0.8rem;
+}
+
+
+/* ========================================
+   15. BOTÃO FLUTUANTE DO WHATSAPP
+======================================== */
+
+body > a[aria-label] {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 90;
+
+    padding: 14px 24px;
+
+    background: var(--gradiente-ouro);
+    color: var(--preto);
+    border-radius: 999px;
+
+    font-size: 0.95rem;
+    font-weight: 700;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+
+    transition: transform 0.3s var(--curva), box-shadow 0.3s ease;
+}
+
+body > a[aria-label]:hover {
+    transform: scale(1.06);
+    box-shadow: 0 12px 40px var(--ouro-brilho);
+}
+
+
+/* ========================================
+   16. BOTÃO VOLTAR AO TOPO (criado pelo JS)
+======================================== */
+
+.voltar-topo {
+    position: fixed;
+    right: 20px;
+    bottom: 84px;
+    z-index: 90;
+
+    width: 48px;
+    height: 48px;
+
+    background: rgba(29, 29, 31, 0.8);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    color: var(--ouro);
+    border: 1px solid var(--ouro-linha);
+    border-radius: 50%;
+
+    font-size: 1.25rem;
+    cursor: pointer;
+
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s var(--curva),
+                background 0.25s ease, color 0.25s ease;
+}
+
+.voltar-topo.mostrar {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
+.voltar-topo:hover {
+    background: var(--ouro);
+    color: var(--preto);
+}
+
+
+/* ========================================
+   17. VISUALIZADOR DA GALERIA (criado pelo JS)
+======================================== */
+
+.visualizador {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+
+    background: rgba(0, 0, 0, 0.88);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.visualizador.ativo {
+    opacity: 1;
+    visibility: visible;
+}
+
+.visualizador img {
+    max-width: min(92vw, 900px);
+    max-height: 86vh;
+    object-fit: contain;
+    border-radius: var(--raio-lg);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7);
+
+    transform: scale(0.94);
+    transition: transform 0.45s var(--curva);
+}
+
+.visualizador.ativo img {
+    transform: scale(1);
+}
+
+.fechar-visualizador {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+
+    width: 46px;
+    height: 46px;
+
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--texto);
+    border: 0;
+    border-radius: 50%;
+
+    font-size: 1.7rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.fechar-visualizador:hover {
+    background: var(--ouro);
+    color: var(--preto);
+}
+
+
+/* ========================================
+   18. RESPONSIVO
+======================================== */
+
+/* Tablet e celular: menu vira botão */
+@media (max-width: 1020px) {
+
+    header {
+        padding: 8px 8px 8px 24px;
+    }
+
+    .botao-menu {
+        display: block;
+    }
+
+    nav ul {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        padding: 12px;
+
+        background: rgba(24, 24, 26, 0.94);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        backdrop-filter: blur(24px) saturate(180%);
+        border: 1px solid var(--ouro-linha);
+        border-radius: var(--raio-lg);
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px) scale(0.98);
+        transform-origin: top center;
+        transition: opacity 0.3s ease, transform 0.35s var(--curva), visibility 0.3s;
+    }
+
+    nav ul.menu-aberto {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    nav a {
+        padding: 14px 18px;
+        font-size: 1rem;
+        color: var(--texto);
+        border-radius: var(--raio-md);
+    }
+}
+
+@media (max-width: 640px) {
+
+    :root {
+        --raio-xl: 32px;
+        --raio-lg: 24px;
+    }
+
+    #inicio {
+        min-height: 72vh;
+    }
+
+    #servicos > ul,
+    .galeria-fotos {
+        grid-template-columns: 1fr;
+    }
+
+    .galeria-fotos img {
+        aspect-ratio: 1;
+    }
+
+    body > a[aria-label] {
+        right: 14px;
+        bottom: 14px;
+        padding: 12px 20px;
+    }
+
+    .voltar-topo {
+        right: 14px;
+        bottom: 74px;
+    }
+
+    .fechar-visualizador {
+        top: 16px;
+        right: 16px;
+    }
+}
+
+
+/* ========================================
+   19. ACESSIBILIDADE: MENOS MOVIMENTO
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
